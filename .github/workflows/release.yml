@@ -1,0 +1,53 @@
+# When a new "Version:" reaches main and CI is green, publishes release vX.Y.Z with goo-forms.zip
+# (installable plugin).
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Read the version
+        id: v
+        run: |
+          V=$(sed -n 's/^ \* Version: *//p' goo-forms.php | tr -d '[:space:]')
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+          grep -q "define( 'GOO_FORMS_VERSION', '$V' );" goo-forms.php
+          grep -q "^## $V" CHANGELOG.md
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: Skip if this version is already released
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.exists.outputs.yes != '1'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build the zip
+        if: steps.exists.outputs.yes != '1'
+        run: |
+          npm ci
+          npm run build
+          mkdir -p dist/goo-forms
+          cp -r goo-forms.php uninstall.php includes admin assets build languages src README.md CHANGELOG.md SECURITY.md LICENSE.txt dist/goo-forms/
+          cd dist && zip -qr ../goo-forms.zip goo-forms
+      - name: Publish the release
+        if: steps.exists.outputs.yes != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ steps.v.outputs.version }}" goo-forms.zip --target "${{ github.event.workflow_run.head_sha }}" --title "Goo Forms ${{ steps.v.outputs.version }}" --notes "See CHANGELOG.md."

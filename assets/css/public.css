@@ -1,0 +1,180 @@
+/* Goo Forms — front end. Logical properties, so the same rules serve RTL and LTR. */
+.goo-form-wrap {
+	--goo-accent: #1f6feb;
+	--goo-line: #cfd6de;
+	--goo-ink: inherit;
+	--goo-error: #b42318;
+	--goo-radius: 8px;
+	max-inline-size: 720px;
+	margin-block: 1.5em;
+}
+.goo-form-wrap [hidden] {
+	display: none !important;
+}
+.goo-title {
+	margin-block: 0 0.4em;
+}
+.goo-description {
+	margin-block: 0 1.2em;
+	opacity: 0.85;
+}
+.goo-field {
+	margin-block-end: 1.15em;
+}
+.goo-label {
+	display: block;
+	font-weight: 600;
+	margin-block-end: 0.35em;
+}
+.goo-required {
+	color: var(--goo-error);
+}
+.goo-form input[type="text"],
+.goo-form input[type="email"],
+.goo-form input[type="tel"],
+.goo-form input[type="number"],
+.goo-form input[type="date"],
+.goo-form select,
+.goo-form textarea {
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: 44px;
+	padding: 0.55em 0.75em;
+	border: 1px solid var(--goo-line);
+	border-radius: var(--goo-radius);
+	background: #fff;
+	color: #1d2327;
+	font: inherit;
+}
+.goo-form textarea {
+	min-block-size: 120px;
+	resize: vertical;
+}
+.goo-form input:focus-visible,
+.goo-form select:focus-visible,
+.goo-form textarea:focus-visible,
+.goo-button:focus-visible {
+	outline: 2px solid var(--goo-accent);
+	outline-offset: 2px;
+}
+.goo-choices {
+	display: grid;
+	gap: 0.45em;
+}
+.goo-choices label {
+	display: flex;
+	align-items: center;
+	gap: 0.55em;
+	min-block-size: 32px;
+	cursor: pointer;
+}
+.goo-desc {
+	margin: 0.35em 0 0;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+.goo-field-error {
+	margin: 0.35em 0 0;
+	color: var(--goo-error);
+	font-size: 0.92em;
+}
+.goo-has-error input,
+.goo-has-error select,
+.goo-has-error textarea {
+	border-color: var(--goo-error);
+}
+.goo-labels-side .goo-field {
+	display: grid;
+	grid-template-columns: minmax(120px, 30%) 1fr;
+	gap: 0.8em;
+	align-items: start;
+}
+@media (max-width: 600px) {
+	.goo-labels-side .goo-field {
+		display: block;
+	}
+}
+.goo-notice {
+	padding: 0.85em 1em;
+	border-radius: var(--goo-radius);
+	border: 1px solid var(--goo-line);
+	margin-block-end: 1.2em;
+}
+.goo-notice.goo-error {
+	border-color: #f3b8b3;
+	background: #fef3f2;
+	color: var(--goo-error);
+}
+.goo-notice.goo-success {
+	border-color: #a6dcb8;
+	background: #ecfdf3;
+	color: #05603a;
+}
+.goo-notice.goo-success > :last-child {
+	margin-block-end: 0;
+}
+.goo-notice.goo-info {
+	background: #f6f8fa;
+}
+.goo-footer {
+	display: flex;
+	gap: 0.6em;
+	flex-wrap: wrap;
+	margin-block-start: 1.4em;
+}
+.goo-button {
+	min-block-size: 44px;
+	padding: 0 1.4em;
+	border: 1px solid var(--goo-accent);
+	border-radius: var(--goo-radius);
+	background: var(--goo-accent);
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.goo-button.goo-prev {
+	background: transparent;
+	color: var(--goo-accent);
+}
+.goo-button[aria-busy="true"] {
+	opacity: 0.6;
+	pointer-events: none;
+}
+.goo-progress {
+	margin-block-end: 1.3em;
+}
+.goo-progress-bar {
+	block-size: 8px;
+	border-radius: 99px;
+	background: #e6eaef;
+	overflow: hidden;
+}
+.goo-progress-bar span {
+	display: block;
+	block-size: 100%;
+	inline-size: 0;
+	background: var(--goo-accent);
+	transition: inline-size 0.25s ease;
+}
+.goo-progress[data-type="steps"] .goo-progress-bar {
+	display: none;
+}
+.goo-progress-text {
+	margin-block-start: 0.4em;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+/* Honeypot: off-screen, not display:none (some bots skip those). */
+.goo-hp {
+	position: absolute !important;
+	inset-inline-start: -9999px !important;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+	.goo-progress-bar span {
+		transition: none;
+	}
+}

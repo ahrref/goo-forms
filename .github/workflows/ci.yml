@@ -1,0 +1,85 @@
+# Runs on every push: syntax, coding standards, static analysis, JS build, integration tests, secret scan.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: PHPCS + PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: PHP syntax (8.1)
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: PHPCS (WordPress Coding Standards)
+        run: vendor/bin/phpcs
+      - name: Formatting patch (when PHPCS fails)
+        if: failure()
+        run: |
+          vendor/bin/phpcbf > /dev/null || true
+          echo "PATCH-BEGIN"; git diff | gzip -9 | base64 -w 120; echo "PATCH-END"
+          git checkout -- .
+      - name: PHPStan
+        if: always()
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  js:
+    name: JS lint + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx wp-scripts lint-js src
+      - run: npm run build
+      - name: Committed build matches the source
+        run: git diff --exit-code -- build/builder.js build/block.js
+
+  tests:
+    name: Integration (WordPress, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, sqlite3, mbstring, curl, fileinfo, zip
+          coverage: none
+      - name: Integration and security tests
+        run: bash tests/run.sh "$RUNNER_TEMP/goo"
+      - name: Debug log on failure
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/goo/debug.log" || true
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest detect --source /repo --config /repo/.gitleaks.toml --redact --no-banner
+      - name: No site data, dumps or archives in the repository
+        run: |
+          if git ls-files | grep -Ei '\.(sql|zip|gz|tgz|bak|pem|key|p12|env)$|(^|/)wp-config\.php$'; then
+            echo 'Forbidden file type committed.'; exit 1
+          fi

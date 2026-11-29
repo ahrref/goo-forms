@@ -1,0 +1,5 @@
+# Secret scanning on every push (default gitleaks rules). This project holds no credentials.
+title = "Goo Forms"
+
+[extend]
+useDefault = true

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="GooForms">
+	<description>WordPress Coding Standards for Goo Forms.</description>
+	<file>.</file>
+	<exclude-pattern>vendor/*</exclude-pattern>
+	<exclude-pattern>node_modules/*</exclude-pattern>
+	<exclude-pattern>build/*</exclude-pattern>
+	<exclude-pattern>tests/*</exclude-pattern>
+	<exclude-pattern>languages/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<config name="minimum_wp_version" value="6.6"/>
+	<config name="testVersion" value="8.1-"/>
+	<rule ref="WordPress-Extra"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="goo_edit_forms"/>
+				<element value="goo_view_entries"/>
+				<element value="goo_edit_entries"/>
+				<element value="goo_export_entries"/>
+				<element value="goo_manage_settings"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="goo-forms"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- Every global is prefixed goo_ / Goo_ / GOO_FORMS_; the sniff refuses a three-letter prefix. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<severity>0</severity>
+	</rule>
+	<!-- The base field class defines defaults whose parameters subclasses use. -->
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+		<exclude-pattern>includes/fields/*</exclude-pattern>
+	</rule>
+</ruleset>

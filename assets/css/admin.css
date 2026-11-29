@@ -1,0 +1,44 @@
+/* Goo Forms — dashboard. Logical properties serve RTL and LTR alike. */
+.goo-admin .goo-inline { display: inline; }
+.goo-admin .goo-danger { color: #b32d2e; }
+.goo-admin .goo-unread td, .goo-admin .goo-unread th { font-weight: 600; }
+.goo-admin .goo-entry th { inline-size: 220px; }
+.goo-admin .goo-entry-actions { margin-block-start: 16px; }
+
+.goo-b { margin-block-start: 12px; }
+.goo-b-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-block-end: 12px; }
+.goo-b-head .goo-b-title { flex: 1 1 260px; }
+.goo-b-head .goo-b-title input { font-size: 18px; min-block-size: 40px; }
+.goo-b-head code { user-select: all; }
+.goo-b-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .goo-b-grid { grid-template-columns: 1fr; } }
+.goo-b-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 14px; }
+.goo-b-panel h2 { margin: 0 0 10px; font-size: 14px; }
+.goo-b-palette { display: grid; gap: 6px; }
+.goo-b-palette button { justify-content: flex-start; inline-size: 100%; }
+.goo-b-canvas { min-block-size: 260px; }
+.goo-b-empty { padding: 40px 16px; text-align: center; color: #646970; border: 2px dashed #c3c4c7; border-radius: 8px; }
+.goo-b-item { display: flex; gap: 10px; align-items: center; padding: 10px 12px; margin-block-end: 8px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; cursor: grab; }
+.goo-b-item.is-selected { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.goo-b-item.is-over { border-block-start: 3px solid #2271b1; }
+.goo-b-item.is-page { background: #f6f7f7; border-style: dashed; }
+.goo-b-item-main { flex: 1; min-inline-size: 0; }
+.goo-b-item-label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goo-b-item-meta { color: #646970; font-size: 12px; }
+.goo-b-item-actions { display: flex; gap: 2px; }
+.goo-b-row { display: flex; gap: 6px; align-items: flex-end; margin-block-end: 6px; }
+.goo-b-row > * { flex: 1; min-inline-size: 0; }
+.goo-b-row > .components-button { flex: 0 0 auto; }
+.goo-b-box { border: 1px solid #dcdcde; border-radius: 8px; padding: 12px; margin-block-end: 12px; background: #fff; }
+.goo-b-box h3 { margin: 0 0 10px; font-size: 13px; }
+.goo-b-logic { border-block-start: 1px solid #f0f0f1; margin-block-start: 12px; padding-block-start: 12px; }
+.goo-b-narrow { max-inline-size: 760px; }
+.goo-b-ext { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 8px; }
+
+/* Vertical rhythm between stacked controls (toggles, inputs, selects) in the builder panels. */
+.goo-b-box > * + *,
+.goo-b-settings > * + *,
+.goo-b-logic > * + * { margin-block-start: 14px; }
+.goo-b-box > h3 + * { margin-block-start: 0; }
+.goo-b-row > * { margin-block-start: 0; }
+.goo-b-tab { padding-block-start: 14px; }

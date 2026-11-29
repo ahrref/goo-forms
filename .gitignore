@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+*.log
+.env
+.env.*
+*.sql
+*.zip
+*.bak
+.DS_Store
